@@ -1,0 +1,71 @@
+authorization/*
+
+# 依賴套件
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 環境變數
+.env
+.env.local
+.env.production
+.env.development
+
+# 建置輸出
+dist/
+build/
+
+# 快取
+.cache/
+.temp/
+
+# 日誌檔案
+*.log
+
+# IDE 設定
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel
+
+# 認證檔案
+authorization/
+*.json
+!package.json
+!vercel.json
+*.pyc
+
+# 上傳檔案
+uploads/
+
+# 備份檔案
+*.bak
+*.backup
+
+# 暫存檔案
+temp/
+tmp/
+tmp*/
+issues*/
+three-vercel/*
+*.code-workspace
+
+*.sh
+.next/
+out/
+turbo/
+coverage/
+dist/
+reports/
+public/ffmpeg/
+.docker/
+.aws-sam/
+terraform.tfstate/
