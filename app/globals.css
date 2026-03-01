@@ -1,2 +1,182 @@
 /* app/globals.css */
-body { margin: 0; }
+:root{
+    --bg: #0b1220;
+    --panel: rgba(255,255,255,0.06);
+    --panel2: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.12);
+    --text: #e6edf7;
+    --muted: rgba(230,237,247,0.72);
+    --muted2: rgba(230,237,247,0.55);
+    --accent: #5aa8ff;
+    --accent2: #7bffa8;
+    --danger: #ff5a7a;
+    --shadow: 0 16px 50px rgba(0,0,0,0.45);
+    --radius: 18px;
+  }
+  
+  * { box-sizing: border-box; }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(1200px 800px at 20% 10%, rgba(90,168,255,0.14), transparent 60%),
+                radial-gradient(1000px 700px at 90% 20%, rgba(123,255,168,0.10), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans TC", Segoe UI, Roboto, Arial;
+    line-height: 1.5;
+  }
+  
+  a { color: inherit; }
+  
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+  
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  
+  .h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  
+  .sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  .card {
+    background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.04));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  
+  .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  
+  .input, select, button {
+    font: inherit;
+    font-size: 14px;
+  }
+  
+  .input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(0,0,0,0.22);
+    color: var(--text);
+    outline: none;
+  }
+  
+  .row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(90,168,255,0.18);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.06s ease, background 0.2s ease;
+  }
+  .btn:hover { background: rgba(90,168,255,0.26); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  
+  .btnSecondary {
+    background: rgba(255,255,255,0.08);
+  }
+  .btnSecondary:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  
+  .btnDanger {
+    background: rgba(255,90,122,0.16);
+  }
+  .btnDanger:hover {
+    background: rgba(255,90,122,0.24);
+  }
+  
+  .kv {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(0,0,0,0.18);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  
+  .kv b { color: var(--text); font-weight: 600; }
+  
+  .progressWrap {
+    margin-top: 12px;
+  }
+  .progressBar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.10);
+    overflow: hidden;
+  }
+  .progressBar > div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(90,168,255,0.95), rgba(123,255,168,0.85));
+  }
+  
+  .notice {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  
+  .badgeOk {
+    color: rgba(123,255,168,0.95);
+    font-weight: 700;
+  }
+  .badgeFail {
+    color: rgba(255,90,122,0.95);
+    font-weight: 700;
+  }
+  
+  .sectionTitle {
+    margin: 14px 0 6px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  
+  .audio {
+    width: 100%;
+    margin-top: 6px;
+  }
