@@ -69,3 +69,5 @@ public/ffmpeg/
 .docker/
 .aws-sam/
 terraform.tfstate/
+# ffmpeg wasm assets
+public/ffmpeg/
