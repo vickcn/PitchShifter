@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { validateFile, isVideoFile } from '@/lib/validate';
+import { validateFile, isVideoFile, isValidateFail } from '@/lib/validate';
 import { extractAudioIfVideo, cancelProcessing } from '@/lib/workerClient';
 import { processPitch } from '@/lib/process';
 
@@ -22,6 +22,7 @@ export default function PitchTestPage() {
   }, [file]);
 
   const video = useMemo(() => (file ? isVideoFile(file) : false), [file]);
+  const validationReason = v && isValidateFail(v) ? v.reason : undefined;
 
   function cleanupUrls() {
     if (origUrl) URL.revokeObjectURL(origUrl);
@@ -34,7 +35,7 @@ export default function PitchTestPage() {
     if (!file) return;
 
     const vv = validateFile(file, { maxMB: 150 });
-    if (!vv.ok) {
+    if (isValidateFail(vv)) {
       setStatus('error');
       setMessage(vv.reason);
       return;
@@ -131,7 +132,7 @@ export default function PitchTestPage() {
             <div style={{ marginTop: 8 }}>
               <b>validateFile:</b>{' '}
               {v?.ok ? <span style={{ color: 'green' }}>OK ✅</span> : <span style={{ color: 'crimson' }}>FAIL ❌</span>}
-              {!v?.ok && v ? <div style={{ color: 'crimson' }}>{v.reason}</div> : null}
+              {validationReason ? <div style={{ color: 'crimson' }}>{validationReason}</div> : null}
             </div>
           </div>
         )}

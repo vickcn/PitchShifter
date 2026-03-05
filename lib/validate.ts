@@ -83,6 +83,10 @@ export function validateFile(file: File, opts: ValidateOptions = {}): ValidateRe
   };
 }
 
+export function isValidateFail(result: ValidateResult): result is ValidateFail {
+  return !result.ok;
+}
+
 /* ------------------------- helpers ------------------------- */
 
 function getFileExtLower(name: string): string | null {

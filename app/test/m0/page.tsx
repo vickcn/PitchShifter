@@ -3,7 +3,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { isVideoFile, validateFile } from '@/lib/validate';
+import { isVideoFile, validateFile, isValidateFail } from '@/lib/validate';
 
 export default function M0TestPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -24,7 +24,7 @@ export default function M0TestPage() {
   if (result) {
     if (result.validate.ok) {
       validationStatus = <span style={{ color: 'green' }}>OK ✅</span>;
-    } else {
+    } else if (isValidateFail(result.validate)) {
       validationStatus = (
         <span style={{ color: 'crimson' }}>FAIL ❌ — {result.validate.reason}</span>
       );

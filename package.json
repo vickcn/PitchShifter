@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build",
+    "sync-ffmpeg-core": "node scripts/sync-ffmpeg-core.js",
+    "dev": "npm run sync-ffmpeg-core && next dev --webpack",
+    "build": "npm run sync-ffmpeg-core && next build",
     "start": "next start"
   },
   "dependencies": {

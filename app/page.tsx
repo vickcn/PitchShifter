@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { validateFile, isVideoFile } from '@/lib/validate';
+import { validateFile, isVideoFile, isValidateFail } from '@/lib/validate';
 import { extractAudioIfVideo, cancelProcessing } from '@/lib/workerClient';
 import { processPitch } from '@/lib/process';
 import { downloadBlob } from '@/lib/download';
@@ -72,7 +72,7 @@ export default function HomePage() {
     if (!file) return;
 
     const vv = validateFile(file, { maxMB: 120 });
-    if (!vv.ok) {
+    if (isValidateFail(vv)) {
       setStatus('error');
       setMessage(vv.reason);
       return;
@@ -195,7 +195,7 @@ export default function HomePage() {
               <b>檔案檢查：</b>
               {v?.ok ? <span className="badgeOk">通過</span> : <span className="badgeFail">未通過</span>}
             </div>
-            {!v?.ok && v ? (
+            {v && isValidateFail(v) ? (
               <div style={{ color: 'rgba(255,90,122,0.95)', marginTop: 6 }}>{v.reason}</div>
             ) : null}
           </div>
