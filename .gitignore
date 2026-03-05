@@ -41,6 +41,7 @@ authorization/
 *.json
 !package.json
 !vercel.json
+!tsconfig.json
 *.pyc
 
 # 上傳檔案
