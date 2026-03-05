@@ -6,7 +6,7 @@
   "scripts": {
     "sync-ffmpeg-core": "node scripts/sync-ffmpeg-core.js",
     "dev": "npm run sync-ffmpeg-core && next dev --webpack",
-    "build": "npm run sync-ffmpeg-core && next build",
+    "build": "npm run sync-ffmpeg-core && next build --webpack",
     "start": "next start"
   },
   "dependencies": {
