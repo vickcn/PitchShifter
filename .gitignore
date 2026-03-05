@@ -71,3 +71,5 @@ public/ffmpeg/
 terraform.tfstate/
 # ffmpeg wasm assets
 public/ffmpeg/
+# !public/ffmpeg/
+# !public/ffmpeg/**
